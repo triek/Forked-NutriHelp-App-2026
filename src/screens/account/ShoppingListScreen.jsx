@@ -233,7 +233,8 @@ export default function ShoppingListScreen() {
                 },
               ]}
               onPress={openAddModal}
-            >
+            >   accessibilityRole="button"
+                accessibilityLabel="Add your first shopping list item"
               <Text
                 style={[
                   styles.emptyAddButtonText,
@@ -377,6 +378,7 @@ export default function ShoppingListScreen() {
               value={name}
               onChangeText={setName}
               placeholder="Item name"
+              accessibilityLabel="Item name"
               placeholderTextColor={colors.textSecondary}
               style={[
                 styles.input,
@@ -392,6 +394,7 @@ export default function ShoppingListScreen() {
               value={category}
               onChangeText={setCategory}
               placeholder="Category"
+              accessibilityLabel="Category"
               placeholderTextColor={colors.textSecondary}
               style={[
                 styles.input,
@@ -412,6 +415,8 @@ export default function ShoppingListScreen() {
                   },
                 ]}
                 onPress={closeModal}
+                accessibilityRole="button"
+                accessibilityLabel="Cancel"
               >
                 <Text
                   style={[
@@ -433,6 +438,8 @@ export default function ShoppingListScreen() {
                   },
                 ]}
                 onPress={saveItem}
+                accessibilityRole="button"
+                accessibilityLabel={editingItem ? "Save changes" : "Add item"}
               >
                 <Text
                   style={[
