@@ -260,7 +260,7 @@ export default function ShoppingListScreen() {
               Add an item to start building your shopping list.
             </Text>
 
-            <Pressable
+              <Pressable
               style={[
                 styles.emptyAddButton,
                 {
@@ -268,8 +268,9 @@ export default function ShoppingListScreen() {
                 },
               ]}
               onPress={openAddModal}
-            >   accessibilityRole="button"
-                accessibilityLabel="Add your first shopping list item"
+              accessibilityRole="button"
+              accessibilityLabel="Add your first shopping list item"
+            >
               <Text
                 style={[
                   styles.emptyAddButtonText,
