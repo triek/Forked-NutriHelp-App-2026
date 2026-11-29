@@ -111,6 +111,12 @@ export default function ShoppingListScreen() {
     );
   };
 
+    const deleteItem = (id) => {
+    setItems((currentItems) =>
+      currentItems.filter((item) => item.id !== id)
+    );
+  };
+
   return (
     <SafeAreaView
       style={[styles.safeArea, { backgroundColor: colors.background }]}
@@ -279,10 +285,13 @@ export default function ShoppingListScreen() {
                     </Text>
                   </Pressable>
 
+                                  <View style={styles.itemActions}>
                   <Pressable
                     onPress={() => openEditModal(item)}
                     accessibilityRole="button"
                     accessibilityLabel={`Edit ${item.name}`}
+                    hitSlop={11}
+                    style={styles.iconButton}
                   >
                     <Ionicons
                       name="create-outline"
@@ -290,6 +299,21 @@ export default function ShoppingListScreen() {
                       color={colors.primary}
                     />
                   </Pressable>
+
+                  <Pressable
+                    onPress={() => deleteItem(item.id)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Delete ${item.name}`}
+                    hitSlop={11}
+                    style={styles.iconButton}
+                  >
+                    <Ionicons
+                      name="trash-outline"
+                      size={22}
+                      color={colors.error}
+                    />
+                  </Pressable>
+                </View>
                 </View>
               ))}
             </View>
@@ -508,6 +532,16 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     marginRight: 12,
+  },
+
+    itemActions: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+
+  iconButton: {
+    padding: 4,
+    marginLeft: 8,
   },
 
   itemText: {
