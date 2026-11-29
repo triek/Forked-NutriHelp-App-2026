@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Modal,
   Pressable,
@@ -11,9 +11,11 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import useAppTheme from "../../hooks/useAppTheme";
 
 const DEFAULT_CATEGORY = "Other";
+const STORAGE_KEY = "nutrihelp.shoppingList.v1";
 
 export default function ShoppingListScreen() {
   const { colors } = useAppTheme();
@@ -27,6 +29,39 @@ export default function ShoppingListScreen() {
 
   const [name, setName] = useState("");
   const [category, setCategory] = useState("");
+    const [isLoaded, setIsLoaded] = useState(false);
+
+  // Load saved items when the screen opens
+  useEffect(() => {
+    const loadItems = async () => {
+      try {
+        const saved = await AsyncStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            setItems(parsed);
+          }
+        }
+      } catch (error) {
+        console.warn("Could not load shopping list", error);
+      } finally {
+        setIsLoaded(true);
+      }
+    };
+
+    loadItems();
+  }, []);
+
+  // Save items whenever the list changes
+  useEffect(() => {
+    if (!isLoaded) {
+      return;
+    }
+
+    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(items)).catch((error) =>
+      console.warn("Could not save shopping list", error)
+    );
+  }, [items, isLoaded]);
 
   const groupedItems = useMemo(() => {
     return items.reduce((groups, item) => {
