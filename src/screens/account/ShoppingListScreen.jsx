@@ -117,6 +117,14 @@ export default function ShoppingListScreen() {
     );
   };
 
+    const clearCompleted = () => {
+    setItems((currentItems) =>
+      currentItems.filter((item) => !item.completed)
+    );
+  };
+
+  const completedCount = items.filter((item) => item.completed).length;
+
   return (
     <SafeAreaView
       style={[styles.safeArea, { backgroundColor: colors.background }]}
@@ -161,6 +169,23 @@ export default function ShoppingListScreen() {
             />
           </Pressable>
         </View>
+                {completedCount > 0 && (
+          <Pressable
+            onPress={clearCompleted}
+            accessibilityRole="button"
+            accessibilityLabel={`Clear ${completedCount} completed items`}
+            style={[styles.clearButton, { borderColor: colors.border }]}
+          >
+            <Ionicons
+              name="trash-bin-outline"
+              size={18}
+              color={colors.error}
+            />
+            <Text style={[styles.clearButtonText, { color: colors.error }]}>
+              Clear completed ({completedCount})
+            </Text>
+          </Pressable>
+        )}
 
         {items.length === 0 ? (
           <View
@@ -532,6 +557,23 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     marginRight: 12,
+  },
+
+    clearButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "flex-start",
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    minHeight: 44,
+    marginBottom: 20,
+  },
+
+  clearButtonText: {
+    fontSize: 15,
+    fontWeight: "600",
+    marginLeft: 8,
   },
 
     itemActions: {
